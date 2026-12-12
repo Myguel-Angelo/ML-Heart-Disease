@@ -12,7 +12,7 @@ SEED = 42
 N_SPLITS = 5
 
 # Dados
-target = "HearDiseaseorAttack"
+TARGET = "HeartDiseaseorAttack"
 
 # Cenário A:
 SCENARIO_A_DROP = ["HighBP", "HighChol", "CholCheck", "Stroke", "Diabetes"]
