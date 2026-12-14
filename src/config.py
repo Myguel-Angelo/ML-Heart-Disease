@@ -19,7 +19,7 @@ SCENARIO_A_DROP = ["HighBP", "HighChol", "CholCheck", "Stroke", "Diabetes"]
 
 # Cenário B:
 SEX_FEMALE = 0
-AGE_MIN_CODE = 9
+AGE_MIN_CODE = 7  # Age 7 = 50 a 54 anos (ver dicionário de dados)
 SCENARIO_B_TEST_FRAC = 0.30
 
 # Métricas da CV
