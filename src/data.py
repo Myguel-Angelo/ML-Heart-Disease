@@ -1,16 +1,18 @@
+"""Leitura do dataset e separação entre features (X) e classe (y)."""
 import pandas as pd
-from src.config import (
-    DATA_PATH, TARGET, SEX_FEMALE, AGE_MIN_CODE,
-)
 
-def load_data() -> pd.DataFrame:
-    return pd.read_csv(DATA_PATH)
+from src.config import ALVO, CAMINHO_DADOS, IDADE_MIN, SEXO_FEMININO
 
-def split_xy(df: pd.DataFrame, drop_cols: list[str] | None = None):
-    X = df.drop(columns=[TARGET] + (drop_cols or []))
-    y = df[TARGET]
-    return X, y
 
-def group_mask(df: pd.DataFrame) -> pd.Series:
-    """Mulheres com 50+ (usado só no cenário B)."""
-    return (df["Sex"] == SEX_FEMALE) & (df["Age"] >= AGE_MIN_CODE)
+def carregar_dados() -> pd.DataFrame:
+    return pd.read_csv(CAMINHO_DADOS)
+
+
+def separar_x_y(df: pd.DataFrame):
+    """X = as 21 features; y = a classe (1 = doente)."""
+    return df.drop(columns=[ALVO]), df[ALVO]
+
+
+def mascara_grupo(df: pd.DataFrame) -> pd.Series:
+    """True para mulheres com 50 anos ou mais (grupo do Cenário B)."""
+    return (df["Sex"] == SEXO_FEMININO) & (df["Age"] >= IDADE_MIN)
