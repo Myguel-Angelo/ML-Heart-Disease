@@ -1,26 +1,24 @@
+"""Configurações do projeto: caminhos, semente e constantes."""
 from pathlib import Path
 
-# Caminhos relativos
-ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "data"/ "raw" / "heart_disease_balanceado.csv"
-RESULTS_DIR = ROOT / "results"
-FIGURES_DIR = RESULTS_DIR / "figures"
-TABLES_DIR = RESULTS_DIR / "tables"
+# Caminhos (relativos à raiz do projeto)
+RAIZ = Path(__file__).resolve().parents[1]
+CAMINHO_DADOS = RAIZ / "data" / "raw" / "heart_disease_balanceado.csv"
+PASTA_RESULTADOS = RAIZ / "resultados"
+PASTA_FIGURAS = PASTA_RESULTADOS / "figuras"
+PASTA_TABELAS = PASTA_RESULTADOS / "tabelas"
 
-# Reproducibilidade
-SEED = 42
-N_SPLITS = 5
+# Reprodutibilidade
+SEMENTE = 42
+N_FOLDS = 5
 
 # Dados
-TARGET = "HeartDiseaseorAttack"
+ALVO = "HeartDiseaseorAttack"  # 1 = já teve doença coronariana ou infarto
 
-# Cenário A:
-SCENARIO_A_DROP = ["HighBP", "HighChol", "CholCheck", "Stroke", "Diabetes"]
+# Classificação: probabilidade de doença >= LIMIAR vira classe 1 (doente)
+LIMIAR = 0.5
 
-# Cenário B:
-SEX_FEMALE = 0
-AGE_MIN_CODE = 7  # Age 7 = 50 a 54 anos (ver dicionário de dados)
-SCENARIO_B_TEST_FRAC = 0.30
-
-# Métricas da CV
-SCORING = ["accuracy", "precision", "recall", "f1"]
+# Cenário B: mulheres com 50 anos ou mais (ver dicionário de dados)
+SEXO_FEMININO = 0     # Sex: 0 = feminino, 1 = masculino
+IDADE_MIN = 7         # Age 7 = 50 a 54 anos
+FRACAO_TESTE_B = 0.30 # 30% do grupo vira o teste fixo

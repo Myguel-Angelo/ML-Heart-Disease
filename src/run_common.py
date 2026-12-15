@@ -1,17 +1,25 @@
-from src.data import load_data, split_xy
-from src.models import build_knn, build_xgboost
-from src.evaluate import cv_metrics, oof_predict, plot_roc, plot_confusion, save_table
+"""Parte comum: KNN x XGBoost com validação cruzada de 5 folds.
 
-df = load_data()
-X, y = split_xy(df)
+Gera: tabela de métricas (média e desvio), curva ROC e matrizes de confusão.
+Execução (na raiz do projeto): python -m src.run_common
+"""
+from src.data import carregar_dados, separar_x_y
+from src.evaluate import (classificar, media_desvio_texto, plotar_matriz_confusao,
+                          plotar_roc, resumir_folds, salvar_tabela,
+                          validacao_cruzada)
+from src.models import criar_knn, criar_xgboost
 
-models = {"KNN": build_knn(), "XGBoost": build_xgboost()}
-rows, probas = {}, {}
+df = carregar_dados()
+X, y = separar_x_y(df)
 
-for name, model in models.items():
-    rows[name] = cv_metrics(model, X, y)
-    probas[name], pred = oof_predict(model, X, y)
-    plot_confusion(name, y, pred)
+modelos = {"KNN": criar_knn(), "XGBoost": criar_xgboost()}
+resumo, probas = {}, {}
 
-plot_roc(probas, y)
-print(save_table(rows, "common_metrics.csv"))
+for nome, modelo in modelos.items():
+    metricas_por_fold, probas[nome] = validacao_cruzada(modelo, X, y)
+    resumo[nome] = resumir_folds(metricas_por_fold)
+    plotar_matriz_confusao(nome, y, classificar(probas[nome]))
+
+plotar_roc(probas, y, "roc_parte_comum.png", "Parte comum: validação cruzada de 5 folds")
+tabela = salvar_tabela(resumo, "metricas_parte_comum.csv")
+print(media_desvio_texto(tabela))
